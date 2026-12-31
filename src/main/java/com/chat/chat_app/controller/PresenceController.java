@@ -1,19 +1,20 @@
 package com.chat.chat_app.controller;
 
-import com.chat.chat_app.model.User;
 import com.chat.chat_app.repository.UserRepository;
+import com.chat.chat_app.security.AuthUser;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.event.EventListener;
+import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
-import org.springframework.stereotype.Component;
-import org.springframework.web.socket.messaging.SessionConnectedEvent;
-import org.springframework.web.socket.messaging.SessionDisconnectEvent;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
 import java.util.List;
 import java.util.stream.Collectors;
 
-@Component
 @RestController
 public class PresenceController {
 
@@ -31,16 +32,21 @@ public class PresenceController {
                 .collect(Collectors.toList());
     }
 
-    // Update user online status
+    // Update own online status
     @PostMapping("/api/users/{userId}/status")
-    public void updateStatus(@PathVariable Long userId, @RequestParam boolean online) {
-        userRepository.findById(userId).ifPresent(user -> {
+    public ResponseEntity<?> updateStatus(@PathVariable Long userId,
+                                          @RequestParam boolean online,
+                                          @AuthenticationPrincipal AuthUser currentUser) {
+        if (!currentUser.id().equals(userId)) {
+            return ResponseEntity.status(403).body("You can only update your own status.");
+        }
+        return userRepository.findById(userId).map(user -> {
             user.setOnline(online);
             userRepository.save(user);
-            // Broadcast to everyone
             messagingTemplate.convertAndSend("/topic/presence",
                     new UserStatusDTO(user.getId(), user.getUsername(), online));
-        });
+            return ResponseEntity.ok().build();
+        }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     // Simple DTO class for user status

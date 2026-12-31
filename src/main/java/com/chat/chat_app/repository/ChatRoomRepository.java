@@ -10,5 +10,6 @@ import java.util.Optional;
 @Repository
 public interface ChatRoomRepository extends JpaRepository<ChatRoom, Long> {
     List<ChatRoom> findByMembersContaining(User user);
+    List<ChatRoom> findByType(ChatRoom.RoomType type);
     Optional<ChatRoom> findByName(String name);
 }

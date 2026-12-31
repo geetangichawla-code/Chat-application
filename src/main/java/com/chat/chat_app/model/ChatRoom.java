@@ -1,10 +1,12 @@
 package com.chat.chat_app.model;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
+import lombok.ToString;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.List;
@@ -17,6 +19,8 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@EqualsAndHashCode(of = "id")
+@ToString(exclude = {"messages", "members"})
 public class ChatRoom {
 
     @Id
@@ -30,6 +34,13 @@ public class ChatRoom {
     @Column(nullable = false)
     private RoomType type;
 
+    /** Private channels and DMs are only visible to their explicit members. */
+    @Column(name = "is_private", nullable = false, columnDefinition = "boolean default false")
+    private boolean privateRoom = false;
+
+    @Column(length = 200)
+    private String topic;
+
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
@@ -37,6 +48,7 @@ public class ChatRoom {
     @JoinColumn(name = "created_by")
     private User createdBy;
 
+    @JsonIgnore
     @ManyToMany
     @JoinTable(
             name = "room_members",

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#102a22" />
+    <meta name="description" content="ChatApp — real-time messaging with replies, reactions and read receipts." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>ChatApp</title>
+  </head>
+  <body>
+    <script>
+      // Apply the saved dark-mode preference before first paint to avoid a flash.
+      try {
+        if (localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+      } catch (e) {}
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,435 @@
+/* ── Responsive layout ────────────────────────────────────────────────── */
+
+@media (hover: none) {
+  .msg-menu-btn {
+    opacity: 0.55;
+    width: 28px;
+    height: 34px;
+  }
+
+  .room-delete-btn {
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 1120px) {
+  .sidebar {
+    width: 292px;
+  }
+
+  .chat-header {
+    padding: 12px 20px;
+  }
+}
+
+/* Auth collapses to a single warm card */
+@media (max-width: 920px) {
+  .auth-page {
+    padding: 18px 16px;
+    align-items: center;
+    overflow-y: auto;
+  }
+
+  .auth-shell {
+    display: block;
+    min-height: 0;
+    width: 100%;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+
+  .auth-panel {
+    min-height: calc(100vh - 36px);
+    min-height: calc(100dvh - 36px);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+  }
+
+  .auth-panel-inner {
+    max-width: 430px;
+    padding: 32px 30px 28px;
+    border-radius: 26px;
+    border: 1px solid var(--border);
+    background:
+      radial-gradient(420px 280px at 100% 0%, var(--signature-soft), transparent 70%),
+      var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  .auth-mobile-brand {
+    display: block;
+    margin-bottom: 26px;
+  }
+}
+
+/* Mobile drawer layout for the chat shell */
+@media (max-width: 860px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 60;
+    width: min(86vw, 330px);
+    height: 100vh;
+    height: 100dvh;
+    padding-top: env(safe-area-inset-top);
+    transform: translateX(-105%);
+    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.3, 1);
+    box-shadow: 24px 0 60px rgba(2, 8, 6, 0.5);
+    border-right: 1px solid rgba(246, 241, 229, 0.1);
+    will-change: transform;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: rgba(4, 12, 9, 0.58);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .sidebar-backdrop.show {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .chat-header {
+    min-height: 60px;
+    padding: 10px 14px;
+    gap: 10px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+  }
+
+  .chat-header .mobile-menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+
+  .chat-room-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .chat-header-tools {
+    gap: 6px;
+  }
+
+  .messages-container {
+    padding: 14px 14px 16px;
+  }
+
+  .message-wrapper {
+    max-width: 86%;
+  }
+
+  .jump-latest {
+    right: 14px;
+    bottom: 12px;
+  }
+
+  .welcome-content {
+    padding: 22px 18px 32px;
+  }
+
+  .welcome-inner {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .welcome-create {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 22px;
+  }
+
+  .welcome-create-row {
+    width: 100%;
+  }
+
+  .recent-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .welcome-notes {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 18px;
+  }
+
+  .toast {
+    bottom: calc(18px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 680px) {
+  .theme-picker {
+    gap: 6px;
+    padding: 5px 8px;
+  }
+
+  .theme-picker-label {
+    display: none;
+  }
+
+  .theme-dot {
+    width: 21px;
+    height: 21px;
+  }
+
+  .message-bubble {
+    padding: 9px 13px;
+    font-size: 14px;
+  }
+
+  .message-wrapper {
+    gap: 6px;
+  }
+
+  .input-section {
+    padding: 10px 12px 12px;
+    gap: 8px;
+  }
+
+  /* 16px avoids automatic zoom on mobile Safari when focusing inputs */
+  .message-input,
+  .edit-input {
+    font-size: 16px;
+  }
+
+  .message-input {
+    min-height: 44px;
+    padding: 9px 13px;
+    border-radius: 15px;
+  }
+
+  .send-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+  }
+
+  .reply-bar,
+  .edit-bar {
+    padding: 9px 12px;
+    gap: 8px;
+  }
+
+  .typing-bar {
+    padding: 7px 14px;
+  }
+
+  .char-count {
+    display: none;
+  }
+
+  .welcome-head h2 {
+    font-size: clamp(34px, 9.4vw, 44px);
+  }
+
+  .welcome-lede {
+    margin-bottom: 20px;
+    font-size: 13.5px;
+  }
+
+  .conn-pill {
+    padding: 5px 8px;
+    font-size: 10.5px;
+  }
+
+  .chat-header-tools {
+    gap: 5px;
+  }
+}
+
+@media (max-width: 560px) {
+  .welcome-create-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .welcome-create-btn {
+    width: 100%;
+  }
+
+  .welcome-notes li {
+    align-items: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-page {
+    padding: 14px;
+  }
+
+  .auth-panel {
+    min-height: calc(100vh - 28px);
+    min-height: calc(100dvh - 28px);
+  }
+
+  .auth-panel-inner {
+    padding: 26px 20px 22px;
+    border-radius: 22px;
+  }
+
+  .auth-mobile-brand {
+    margin-bottom: 22px;
+  }
+
+  .auth-panel h1 {
+    font-size: 36px;
+  }
+
+  .chat-header {
+    padding: 9px 12px;
+    gap: 8px;
+    padding-top: calc(9px + env(safe-area-inset-top));
+  }
+
+  .chat-room-icon {
+    display: none;
+  }
+
+  .chat-room-details h1 {
+    font-size: 15px;
+  }
+
+  .chat-room-details p {
+    font-size: 11px;
+  }
+
+  .theme-picker {
+    gap: 5px;
+    padding: 5px 7px;
+  }
+
+  .theme-dot {
+    width: 20px;
+    height: 20px;
+  }
+
+  .bar-icon {
+    display: none;
+  }
+
+  .messages-container {
+    padding: 12px 10px 14px;
+  }
+
+  .message-wrapper {
+    max-width: 90%;
+  }
+
+  .msg-avatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .msg-menu-btn {
+    width: 30px;
+    height: 30px;
+  }
+
+  .confirm-dialog {
+    padding: 22px;
+    border-radius: 22px;
+  }
+
+  .confirm-actions > button {
+    flex: 1;
+  }
+
+  .sidebar {
+    width: min(90vw, 330px);
+  }
+}
+
+/* Short desktop windows: keep the auth split compact */
+@media (max-height: 820px) and (min-width: 921px) {
+  .auth-hero {
+    padding: 28px 40px;
+  }
+
+  .auth-hero-inner {
+    gap: 18px;
+    max-width: 600px;
+  }
+
+  .hero-kicker {
+    margin-bottom: 8px;
+  }
+
+  .hero-copy h2 {
+    font-size: clamp(36px, 3.9vw, 48px);
+    margin-bottom: 10px;
+  }
+
+  .hero-lede {
+    font-size: 13px;
+  }
+
+  .auth-showcase {
+    width: min(440px, 94%);
+  }
+
+  .showcase-card {
+    padding: 12px 13px;
+  }
+
+  .sc-body {
+    gap: 8px;
+  }
+
+  .hero-stats {
+    padding-top: 14px;
+  }
+
+  .auth-panel {
+    padding: 28px 40px;
+  }
+
+  .auth-panel-inner {
+    max-width: 370px;
+  }
+
+  .auth-panel h1 {
+    font-size: clamp(34px, 3.2vw, 44px);
+  }
+
+  .auth-sub {
+    margin-bottom: 18px;
+  }
+
+  .auth-tabs {
+    margin-bottom: 16px;
+  }
+
+  .auth-form {
+    gap: 12px;
+  }
+
+  .auth-footnote {
+    margin-top: 18px;
+  }
+
+  .field-hint {
+    margin-top: 4px;
+  }
+}

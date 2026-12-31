@@ -10,8 +10,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.util.regex.Pattern;
+
 @Service
 public class AuthService {
+
+    private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$");
 
     @Autowired
     private UserRepository userRepository;
@@ -23,19 +27,34 @@ public class AuthService {
     private JwtUtil jwtUtil;
 
     public String register(RegisterRequest request) {
+        String username = request == null || request.getUsername() == null ? "" : request.getUsername().trim();
+        String email = request == null || request.getEmail() == null ? "" : request.getEmail().trim();
+        String password = request == null || request.getPassword() == null ? "" : request.getPassword();
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            throw new RuntimeException("Email already exists!");
+        if (username.length() < 2 || username.length() > 30) {
+            throw new RuntimeException("Username must be between 2 and 30 characters.");
+        }
+        if (username.chars().anyMatch(Character::isISOControl)) {
+            throw new RuntimeException("Username contains invalid characters.");
+        }
+        if (email.length() > 254 || !EMAIL_PATTERN.matcher(email).matches()) {
+            throw new RuntimeException("Please enter a valid email address.");
+        }
+        if (password.length() < 8 || password.length() > 72) {
+            throw new RuntimeException("Password must be between 8 and 72 characters.");
         }
 
-        if (userRepository.existsByUsername(request.getUsername())) {
+        if (userRepository.existsByEmail(email)) {
+            throw new RuntimeException("Email already exists!");
+        }
+        if (userRepository.existsByUsername(username)) {
             throw new RuntimeException("Username already exists!");
         }
 
         User user = User.builder()
-                .username(request.getUsername())
-                .email(request.getEmail())
-                .password(passwordEncoder.encode(request.getPassword()))
+                .username(username)
+                .email(email)
+                .password(passwordEncoder.encode(password))
                 .online(false)
                 .build();
 
@@ -44,24 +63,20 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest request) {
+        String email = request == null || request.getEmail() == null ? "" : request.getEmail().trim();
+        String password = request == null || request.getPassword() == null ? "" : request.getPassword();
 
-        // Find user by email
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found!"));
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() -> new RuntimeException("Invalid email or password"));
 
-        // Check password
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Wrong password!");
+        if (!passwordEncoder.matches(password, user.getPassword())) {
+            throw new RuntimeException("Invalid email or password");
         }
 
-        // Set user online
         user.setOnline(true);
         userRepository.save(user);
 
-        // Generate JWT token
         String token = jwtUtil.generateToken(user.getEmail(), user.getId());
-
-        // Return token + user info
         return new AuthResponse(token, user.getUsername(), user.getId());
     }
 }
